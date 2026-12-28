@@ -242,7 +242,7 @@ export function InvitationApp() {
             </div>
           )}
           {sec.gift && <Gift w={w} lang={lang} />}
-          {sec.guestbook && <Guestbook lang={lang} guest={guest} />}
+          {sec.guestbook && <Guestbook lang={lang} />}
           {sec.contacts && <Contacts w={w} lang={lang} />}
           <Footer w={w} lang={lang} url={url} />
         </main>

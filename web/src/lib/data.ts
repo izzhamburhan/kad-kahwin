@@ -159,15 +159,22 @@ export async function listWishes(): Promise<Wish[]> {
   return data ?? [];
 }
 
+/** Fired on `window` when a wish is saved, so a list already on screen can show it. */
+export const WISH_ADDED = "vowe:wish";
+const announce = (wish: Wish) => {
+  window.dispatchEvent(new CustomEvent(WISH_ADDED, { detail: wish }));
+  return wish;
+};
+
 export async function addWish(name: string, message: string): Promise<Wish> {
   const wish = { id: id(), name, message, created_at: now() };
   if (isDemo) {
     writeLocal(DEMO.wishes, [wish, ...readLocal<Wish[]>(DEMO.wishes, [])]);
-    return wish;
+    return announce(wish);
   }
   const { code } = await rest("wishes", { name, message, wedding_slug: SLUG });
   if (code) throw new Error(code);
-  return wish;
+  return announce(wish);
 }
 
 export async function deleteWish(wid: string) {

@@ -341,7 +341,7 @@ function Body(ctx: SuiteCtx) {
               <div className="text-left">
                 <h2 className="text-center font-script text-[2.3rem] italic leading-tight text-gold">{s("guestbook", lang)}</h2>
                 <div className="mt-5">
-                  <Wishes lang={lang} guest={guest} skin={skin} item="border-b border-[var(--card-line)] pb-3 font-serif text-[1.1rem]" />
+                  <Wishes lang={lang} skin={skin} item="border-b border-[var(--card-line)] pb-3 font-serif text-[1.1rem]" />
                 </div>
                 <Rule />
                 <ShareButtons w={w} lang={lang} url={url} primary="min-h-12 rounded-sm bg-gold font-sans text-sm text-paper" secondary="min-h-12 rounded-sm border border-gold font-sans text-sm" />

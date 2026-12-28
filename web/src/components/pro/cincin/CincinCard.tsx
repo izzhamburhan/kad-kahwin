@@ -251,7 +251,7 @@ function Body(ctx: SuiteCtx) {
             {sec.guestbook && (
               <section id="ucapan" className="px-6 pt-12">
                 <h2 className="mb-5 text-center font-script text-[2.6rem] leading-none">{s("guestbook", lang)}</h2>
-                <Wishes lang={lang} guest={guest} skin={skin} item="rounded-3xl bg-[var(--band)] px-5 py-3 font-serif text-[1.05rem]" />
+                <Wishes lang={lang} skin={skin} item="rounded-3xl bg-[var(--band)] px-5 py-3 font-serif text-[1.05rem]" />
               </section>
             )}
           </>

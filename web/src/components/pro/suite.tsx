@@ -8,7 +8,7 @@ import { s } from "@/lib/i18n";
 import type { Lang, Wedding } from "@/lib/types";
 import { useCopy } from "@/lib/useCopy";
 import { shareText } from "../invitation/Details";
-import { timeAgoLabel, useGuestbook } from "../invitation/Guestbook";
+import { timeAgoLabel, useWishes } from "../invitation/Guestbook";
 import { useRsvp } from "../invitation/useRsvp";
 
 /** Music for the suite cards (Sutera, Majalah, Zaitun, Bingkai, Cincin). */
@@ -154,7 +154,7 @@ export function RsvpForm({ w, lang, guest, skin, radios = false }: { w: Wedding;
 
       <label className="grid gap-1">
         <span className={skin.label}>{s("message", lang)}</span>
-        <textarea className={`${skin.input} min-h-24 resize-none py-2`} value={form.message} onChange={(e) => set("message", e.target.value)} maxLength={1000} />
+        <textarea className={`${skin.input} min-h-24 resize-none py-2`} value={form.message} onChange={(e) => set("message", e.target.value)} maxLength={500} />
       </label>
 
       {error && (
@@ -171,56 +171,21 @@ export function RsvpForm({ w, lang, guest, skin, radios = false }: { w: Wedding;
   );
 }
 
-/** Guestbook: post a wish, then the wishes so far. `item` styles each wish. */
-export function Wishes({ lang, guest, skin, item }: { lang: Lang; guest: string; skin: FormSkin; item: string }) {
-  const { wishes, name, setName, message, setMessage, error, post, canPost } = useGuestbook(lang, guest);
+/** The wishes guests sent with their RSVP. `item` styles each one. */
+export function Wishes({ lang, skin, item }: { lang: Lang; skin: FormSkin; item: string }) {
+  const wishes = useWishes();
+  if (wishes.length === 0) return <p className={`py-4 text-center ${skin.note}`}>{s("noWishes", lang)}</p>;
   return (
-    <div>
-      <form onSubmit={post} className="grid gap-3">
-        <label className="grid gap-1">
-          <span className={skin.label}>{s("name", lang)}</span>
-          <input className={skin.input} value={name} onChange={(e) => setName(e.target.value)} maxLength={80} />
-        </label>
-        <label className="grid gap-1">
-          <span className={skin.label}>{s("writeWish", lang)}</span>
-          <textarea className={`${skin.input} min-h-24 resize-none py-2`} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={500} />
-        </label>
-        {error && <p className={skin.note}>{error}</p>}
-        <button type="submit" className={`${skin.submit} disabled:opacity-50`} disabled={!canPost}>
-          {s("postWish", lang)}
-        </button>
-      </form>
-      <div className="mt-6 max-h-[26rem] overflow-y-auto pr-1 [scrollbar-width:thin]">
-        {wishes.length === 0 ? (
-          <p className={`py-4 text-center ${skin.note}`}>{s("noWishes", lang)}</p>
-        ) : (
-          <ul className="grid gap-3">
-            {wishes.map((x) => (
-              <li key={x.id} className={item}>
-                <p className="leading-relaxed">{x.message}</p>
-                <p className={`mt-1 ${skin.note}`}>
-                  {x.name} · {timeAgoLabel(x.created_at, lang)}
-                </p>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-      {wishes.length === 0 ? (
-        <p className={`mt-6 py-4 text-center ${skin.note}`}>{s("noWishes", lang)}</p>
-      ) : (
-        <ul className="-mx-5 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-3 [scrollbar-width:thin]">
-          {wishes.map((x) => (
-            <li key={x.id} className={`flex w-[78%] max-w-[18rem] shrink-0 snap-center flex-col justify-between ${item}`}>
-              <p className="leading-relaxed">{x.message}</p>
-              <p className={`mt-3 ${skin.note}`}>
-                {x.name} · {timeAgoLabel(x.created_at, lang)}
-              </p>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+    <ul className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-3 [scrollbar-width:thin]">
+      {wishes.map((x) => (
+        <li key={x.id} className={`flex w-[78%] max-w-[18rem] shrink-0 snap-center flex-col justify-between ${item}`}>
+          <p className="leading-relaxed">{x.message}</p>
+          <p className={`mt-3 ${skin.note}`}>
+            {x.name} · {timeAgoLabel(x.created_at, lang)}
+          </p>
+        </li>
+      ))}
+    </ul>
   );
 }
 

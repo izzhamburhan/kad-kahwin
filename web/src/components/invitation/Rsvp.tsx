@@ -193,7 +193,7 @@ export function Rsvp({ w, lang, guest }: { w: Wedding; lang: Lang; guest: string
 
                 <label className="grid gap-1.5">
                   <span className="label text-[0.6rem] text-ink-soft">{s("message", lang)}</span>
-                  <textarea className="field min-h-24 resize-none" value={form.message} onChange={(e) => set("message", e.target.value)} maxLength={1000} />
+                  <textarea className="field min-h-24 resize-none" value={form.message} onChange={(e) => set("message", e.target.value)} maxLength={500} />
                 </label>
 
                 {error && (

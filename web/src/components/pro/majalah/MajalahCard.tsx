@@ -305,7 +305,7 @@ function Body(ctx: SuiteCtx) {
             <section id="ucapan" className="px-6 pt-14">
               <Heading>{s("guestbook", lang)}</Heading>
               <div className="mt-4">
-                <Wishes lang={lang} guest={guest} skin={skin} item="border-b border-card-line pb-3 font-sans text-[0.95rem]" />
+                <Wishes lang={lang} skin={skin} item="border-b border-card-line pb-3 font-sans text-[0.95rem]" />
               </div>
             </section>
           )}

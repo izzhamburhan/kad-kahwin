@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { isDemo, submitRsvp } from "@/lib/data";
+import { addWish, isDemo, submitRsvp } from "@/lib/data";
 import { normalizePhone, waLink } from "@/lib/format";
 import { s } from "@/lib/i18n";
 import type { Lang, RsvpInput, Wedding } from "@/lib/types";
@@ -48,13 +48,16 @@ export function useRsvp(w: Wedding, lang: Lang, guest: string) {
       attending: form.attending,
       pax: form.attending ? Math.min(Math.max(1, form.pax), max) : 0,
       dietary: form.dietary.trim().slice(0, 300),
-      message: form.message.trim().slice(0, 1000),
+      message: form.message.trim().slice(0, 500),
     };
     const res = await submitRsvp(input);
     if (!res.ok) {
       setState("idle");
       return setError(res.reason === "duplicate" ? s("duplicate", lang) : s("errorGeneric", lang));
     }
+    // The same words go on the public wishes list. The reply is already saved, so a failure
+    // here must not make the guest send it again.
+    if (input.message) await addWish(input.name.slice(0, 80), input.message).catch(() => {});
     try {
       localStorage.setItem(SENT_KEY, JSON.stringify(input));
     } catch {
