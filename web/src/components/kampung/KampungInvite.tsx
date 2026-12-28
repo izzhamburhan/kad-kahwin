@@ -20,7 +20,7 @@ export function KampungInvite({ w, lang }: { w: Wedding; lang: Lang }) {
 
       <Reveal className="text-center">
         <h2 className="font-script text-[2.1rem] leading-tight text-gold-hi">{w.hosts}</h2>
-        <p className="mx-auto mt-5 max-w-[22rem] font-serif text-[1.15rem] leading-relaxed text-ink-soft">{t(w.message, lang)}</p>
+        <p className="whitespace-pre-line mx-auto mt-5 max-w-[22rem] font-serif text-[1.15rem] leading-relaxed text-ink-soft">{t(w.message, lang)}</p>
       </Reveal>
 
       <Reveal delay={0.1} className="mt-10 text-center">

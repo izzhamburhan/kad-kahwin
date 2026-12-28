@@ -64,7 +64,7 @@ export interface Wedding {
   venue: {
     name: string;
     address: string;
-    /** Search text for Google Maps / Waze. A "lat,lng" pair is more precise. */
+    /** Search text for Google Maps. A "lat,lng" pair is more precise. */
     mapQuery: string;
     /** A Google Maps share link; when set, the Maps button opens it. */
     mapLink?: string;

@@ -28,7 +28,6 @@ const strings = {
   schedule: { ms: "Aturcara Majlis", en: "Programme" },
   location: { ms: "Lokasi Majlis", en: "Location" },
   openMaps: { ms: "Google Maps", en: "Google Maps" },
-  openWaze: { ms: "Waze", en: "Waze" },
   parking: { ms: "Tempat Letak Kereta", en: "Parking" },
   details: { ms: "Maklumat Tetamu", en: "Guest Notes" },
   dressCode: { ms: "Kod Pakaian", en: "Dress Code" },

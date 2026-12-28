@@ -1,9 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, CalendarPlus, Download, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
+import { ArrowRight, CalendarPlus, Download, MapPin, MessageCircle, Phone } from "lucide-react";
 import { useState } from "react";
-import { downloadIcs, formatClock, formatDate, formatHijri, formatTimeRange, googleCalendarUrl, venueMapsUrl, waLink, wazeUrl } from "@/lib/format";
+import { downloadIcs, formatClock, formatDate, formatHijri, formatTimeRange, googleCalendarUrl, venueMapsUrl, waLink } from "@/lib/format";
 import { s, t } from "@/lib/i18n";
 import { Bismillah } from "../../designs/scene";
 import { useCountdown } from "../../invitation/Countdown";
@@ -213,7 +213,7 @@ function Body(ctx: SuiteCtx) {
                 <Bismillah className="text-[1.5rem] text-gold" />
                 <p className="mt-1 font-serif text-lg italic">{s("salam", lang)}</p>
                 <p className="mt-6 font-serif text-[1.2rem] font-medium leading-snug">{w.hosts}</p>
-                <p className="mt-3 font-serif text-[1.1rem] leading-[1.45]">{t(w.message, lang)}</p>
+                <p className="whitespace-pre-line mt-3 font-serif text-[1.1rem] leading-[1.45]">{t(w.message, lang)}</p>
                 <h2 className="mt-7 font-script text-[1.7rem] italic leading-[1.15]">{w.couple.groomFull}</h2>
                 <p className="my-1.5 font-serif text-lg text-gold">{lang === "ms" ? "dengan" : "and"}</p>
                 <p className="font-script text-[1.7rem] italic leading-[1.15]">{w.couple.brideFull}</p>
@@ -271,12 +271,9 @@ function Body(ctx: SuiteCtx) {
                 <h2 className="font-script text-[2.3rem] italic leading-tight text-gold">{s("location", lang)}</h2>
                 <p className="mt-4 font-serif text-[1.35rem] font-medium">{w.venue.name}</p>
                 <p className="font-serif text-[1.05rem] text-ink-soft">{w.venue.address}</p>
-                <div className="mt-5 grid grid-cols-2 gap-2 font-sans text-sm">
+                <div className="mt-5 grid gap-2 font-sans text-sm">
                   <a href={venueMapsUrl(w.venue, q)} target="_blank" rel="noreferrer" className="flex min-h-12 items-center justify-center gap-2 rounded-sm border border-gold">
                     <MapPin size={16} /> Google Maps
-                  </a>
-                  <a href={wazeUrl(q)} target="_blank" rel="noreferrer" className="flex min-h-12 items-center justify-center gap-2 rounded-sm border border-gold">
-                    <Navigation size={16} /> Waze
                   </a>
                 </div>
                 <button type="button" onClick={() => openSheet("map")} className="mt-2 min-h-11 font-serif text-base italic underline underline-offset-4">

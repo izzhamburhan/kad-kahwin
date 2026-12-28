@@ -129,7 +129,7 @@ export function SuratScene({ w, lang, guest, reduced, enter }: DesignCtx) {
             >
               <Panel className="h-full pt-[18px]">
                 <p className="font-script text-[1.4rem] leading-[24px]">Assalamualaikum {to},</p>
-                <p className="font-script text-[1.1rem] leading-[24px]">{t(w.message, lang)}</p>
+                <p className="whitespace-pre-line font-script text-[1.1rem] leading-[24px]">{t(w.message, lang)}</p>
               </Panel>
               <Panel className="flex h-full items-center justify-center !pl-6" style={{ transform: "rotateX(180deg)", backgroundImage: "none" }}>
                 <p className="font-script text-3xl">{to}</p>

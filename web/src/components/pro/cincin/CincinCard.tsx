@@ -160,7 +160,7 @@ function Body(ctx: SuiteCtx) {
             <Bismillah className="text-[1.5rem] text-ink" />
             <p className="mt-1 font-serif text-base italic">{s("salam", lang)}</p>
             <p className="mt-5 font-serif text-[1.08rem] leading-snug">{w.hosts}</p>
-            <p className="mx-auto mt-3 max-w-[22rem] font-serif text-[1rem] leading-relaxed text-ink-soft">{t(w.message, lang)}</p>
+            <p className="whitespace-pre-line mx-auto mt-3 max-w-[22rem] font-serif text-[1rem] leading-relaxed text-ink-soft">{t(w.message, lang)}</p>
           </Reveal>
         </section>
 

@@ -12,10 +12,10 @@ export const defaultWedding: Wedding = {
     hashtag: "#IzzatAishahSelamanya",
   },
   side: "lelaki",
-  hosts: "Norhaniza binti Md Idris, balu kepada Allahyarham Burhanuddin bin Razak",
+  hosts: "Norhaniza binti Md Idris, Balu kepada Allahyarham Burhanuddin Bin Razak",
   title: { ms: "Walimatul Urus", en: "Wedding Reception" },
   message: {
-    ms: "Dengan penuh kesyukuran ke hadrat Ilahi,\nkami dengan segala hormatnya menjemput Dato' | Datin | Tuan | Puan | Encik | Cik sekeluarga ke majlis perkahwinan putera kami",
+    ms: "Assalamualaikum dan salam sejahtera\nDengan penuh kesyukuran, kami mempersilakan\nDato/Datin/Tuan/Puan/Encik/Cik dan sekeluarga\nuntuk hadir ke majlis perkahwinan anakanda kami",
     en: "With gratitude to the Almighty, we cordially invite you and your family to the wedding reception of our beloved son",
   },
   closing: {
@@ -25,16 +25,16 @@ export const defaultWedding: Wedding = {
   start: "2027-04-11T11:00:00+08:00",
   end: "2027-04-11T16:00:00+08:00",
   venue: {
-    name: "Delima White Hall",
-    address: "Kelana Jaya, Petaling Jaya, Selangor",
+    name: "Delima White Hall, Kelana Jaya",
+    address: "Kompleks Sukan PKNS, SS7, Kelana Jaya, 47301 Petaling Jaya, Selangor",
     mapQuery: "Delima White Hall PKNS Kelana Jaya",
     mapLink: "https://share.google/thD1a11Tr3ndajoaO",
   },
   events: [
-    { id: "e1", time: "11:00", title: { ms: "Ketibaan tetamu & jamuan", en: "Guests arrive & lunch is served" } },
-    { id: "e2", time: "12:30", title: { ms: "Ketibaan pengantin", en: "Arrival of the bride & groom" } },
-    { id: "e3", time: "13:00", title: { ms: "Bacaan doa & sesi bergambar", en: "Doa & photo session" } },
-    { id: "e4", time: "16:00", title: { ms: "Majlis bersurai", en: "End of reception" } },
+    { id: "e1", time: "11:00", title: { ms: "Sambutan Kehadiran Para Tetamu dan Santapan", en: "Guests arrive & lunch is served" } },
+    { id: "e2", time: "12:30", title: { ms: "Ketibaan Pasangan Raja Sehari", en: "Arrival of the bride & groom" } },
+    { id: "e3", time: "13:00", title: { ms: "Bacaan Doa Kesyukuran dan Sesi Fotografi", en: "Doa & photo session" } },
+    { id: "e4", time: "16:00", title: { ms: "Majlis Melabuhkan Tirai", en: "End of reception" } },
   ],
   dressCode: {
     text: {

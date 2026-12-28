@@ -64,7 +64,7 @@ function CardBody({ Hero, ornament, backdrop, cardClass, cardStyle, fullNameClas
             </Reveal>
             <Reveal delay={0.05} className="mt-8">
               <p className="font-serif text-[1.05rem] font-medium uppercase leading-relaxed tracking-[0.08em] text-ink">{w.hosts}</p>
-              <p className="mx-auto mt-5 max-w-[22rem] font-serif text-[1.08rem] leading-relaxed text-ink-soft">{t(w.message, lang)}</p>
+              <p className="whitespace-pre-line mx-auto mt-5 max-w-[22rem] font-serif text-[1.08rem] leading-relaxed text-ink-soft">{t(w.message, lang)}</p>
             </Reveal>
             <Reveal delay={0.05} className="mt-9">
               <p className={fullNameClass}>{w.couple.groomFull}</p>

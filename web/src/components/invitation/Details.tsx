@@ -1,10 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { Car, Check, Copy, Gift as GiftIcon, Link2, MapPin, MessageCircle, Navigation, Shirt, Utensils, X } from "lucide-react";
+import { Car, Check, Copy, Gift as GiftIcon, Link2, MapPin, MessageCircle, Shirt, Utensils, X } from "lucide-react";
 import { useState } from "react";
 import { s, t } from "@/lib/i18n";
-import { asset, formatClock, formatDate, formatHijri, formatTimeRange, mapsEmbed, venueMapsUrl, waLink, wazeUrl } from "@/lib/format";
+import { asset, formatClock, formatDate, formatHijri, formatTimeRange, mapsEmbed, venueMapsUrl, waLink } from "@/lib/format";
 import type { Lang, Wedding } from "@/lib/types";
 import { useCopy } from "@/lib/useCopy";
 import { FloralCorner, Hibiscus } from "../ornaments";
@@ -33,7 +33,7 @@ export function Invitation({ w, lang }: P) {
         <p className="mx-auto max-w-[22rem] font-serif text-lg leading-relaxed text-ink-soft">{opening}</p>
         <p className="mt-6 font-serif text-2xl text-ink">{host.replace(/,$/, "")}</p>
         {hostNote && <p className="mx-auto mt-1 max-w-[20rem] font-serif text-sm leading-relaxed text-ink-soft">{hostNote}</p>}
-        <p className="mx-auto mt-6 max-w-[22rem] font-serif text-lg leading-relaxed text-ink-soft">{invite}</p>
+        <p className="mx-auto mt-6 max-w-[22rem] whitespace-pre-line font-serif text-lg leading-relaxed text-ink-soft">{invite}</p>
       </Reveal>
 
       <Reveal delay={0.1} className="mt-10 text-center">
@@ -199,12 +199,9 @@ export function Location({ w, lang }: P) {
             <MapPin className="mx-auto text-gold" size={22} />
             <p className="mt-2 font-serif text-xl text-ink">{w.venue.name}</p>
             <p className="font-serif text-sm text-ink-soft">{w.venue.address}</p>
-            <div className="mt-5 grid grid-cols-2 gap-2.5">
+            <div className="mt-5 grid gap-2.5">
               <a href={venueMapsUrl(w.venue, q)} target="_blank" rel="noreferrer" className="btn-ghost !px-3 !text-[0.7rem]">
                 <MapPin size={16} /> {s("openMaps", lang)}
-              </a>
-              <a href={wazeUrl(q)} target="_blank" rel="noreferrer" className="btn-ghost !px-3 !text-[0.7rem]">
-                <Navigation size={16} /> {s("openWaze", lang)}
               </a>
             </div>
           </div>

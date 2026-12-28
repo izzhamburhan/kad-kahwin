@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "motion/react";
-import { CalendarPlus, MapPin, Navigation } from "lucide-react";
-import { formatClock, formatDateDots, formatDateParts, formatHijri, formatTimeRange, venueMapsUrl, wazeUrl } from "@/lib/format";
+import { CalendarPlus, MapPin } from "lucide-react";
+import { formatClock, formatDateDots, formatDateParts, formatHijri, formatTimeRange, venueMapsUrl } from "@/lib/format";
 import { s, t } from "@/lib/i18n";
 import { Bismillah } from "../../designs/scene";
 import { useCountdown } from "../../invitation/Countdown";
@@ -243,12 +243,9 @@ function Body(ctx: SuiteCtx) {
         <p className="mt-1 font-sans text-[0.95rem]" style={{ color: C("band-soft") }}>
           {w.venue.address}
         </p>
-        <div className="mt-5 grid grid-cols-2 gap-2 font-sans text-sm">
+        <div className="mt-5 grid gap-2 font-sans text-sm">
           <a href={venueMapsUrl(w.venue, w.venue.mapQuery || `${w.venue.name} ${w.venue.address}`)} target="_blank" rel="noreferrer" className="flex min-h-12 items-center justify-center gap-2 border" style={{ borderColor: C("band-line") }}>
             <MapPin size={16} /> Google Maps
-          </a>
-          <a href={wazeUrl(w.venue.mapQuery || `${w.venue.name} ${w.venue.address}`)} target="_blank" rel="noreferrer" className="flex min-h-12 items-center justify-center gap-2 border" style={{ borderColor: C("band-line") }}>
-            <Navigation size={16} /> Waze
           </a>
         </div>
         <button type="button" onClick={() => openSheet("map")} className="mt-2 min-h-11 font-sans text-sm underline underline-offset-4">
