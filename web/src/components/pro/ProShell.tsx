@@ -97,7 +97,7 @@ function CardBody({ Hero, ornament, backdrop, cardClass, cardStyle, fullNameClas
             {sec.story && <Story w={w} lang={lang} />}
             {sec.gallery && <Gallery w={w} lang={lang} />}
             {sec.rsvp && <Rsvp w={w} lang={lang} guest={guest} />}
-            {sec.guestbook && <Guestbook lang={lang} />}
+            {sec.guestbook && <Guestbook w={w} lang={lang} />}
             <Footer w={w} lang={lang} url={url} />
           </>
         )}

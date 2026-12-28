@@ -180,7 +180,7 @@ export function DesignShell({
                 </div>
               )}
               {sec.gift && <Gift w={w} lang={lang} />}
-              {sec.guestbook && <Guestbook lang={lang} />}
+              {sec.guestbook && <Guestbook w={w} lang={lang} />}
               {sec.contacts && <Contacts w={w} lang={lang} />}
               <Footer w={w} lang={lang} url={url} />
             </>
