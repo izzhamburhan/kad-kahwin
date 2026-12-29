@@ -25,14 +25,38 @@ export const formatDateDots = (iso: string) => {
   return `${p.day} . ${p.month} . ${p.year}`;
 };
 
+const HIJRI_MONTHS = [
+  "Muharam",
+  "Safar",
+  "Rabiulawal",
+  "Rabiulakhir",
+  "Jamadilawal",
+  "Jamadilakhir",
+  "Rejab",
+  "Syaaban",
+  "Ramadan",
+  "Syawal",
+  "Zulkaedah",
+  "Zulhijah",
+];
+
+/**
+ * "4 Zulkaedah 1448H". Only the numbers come from the browser: some phones have no Malay
+ * names for the Hijri months and print the Gregorian one instead ("4 November 1448 S.M.").
+ */
 export const formatHijri = (iso: string) => {
   try {
-    return new Intl.DateTimeFormat("ms-MY-u-ca-islamic-umalqura", {
+    const f = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", {
       day: "numeric",
-      month: "long",
+      month: "numeric",
       year: "numeric",
       timeZone: TZ,
-    }).format(new Date(iso));
+    });
+    // A browser without this calendar falls back to the Gregorian one: show nothing instead.
+    if (!f.resolvedOptions().calendar.startsWith("islamic")) return "";
+    const p = f.formatToParts(new Date(iso)).reduce<Record<string, string>>((a, x) => ({ ...a, [x.type]: x.value }), {});
+    const month = HIJRI_MONTHS[Number(p.month) - 1];
+    return month ? `${p.day} ${month} ${p.year}H` : "";
   } catch {
     return "";
   }
