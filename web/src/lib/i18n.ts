@@ -72,6 +72,8 @@ const strings = {
   closeList: { ms: "Tutup senarai", en: "Close list" },
   pause: { ms: "Jeda", en: "Pause" },
   resume: { ms: "Sambung", en: "Resume" },
+  prevWish: { ms: "Ucapan sebelumnya", en: "Previous wish" },
+  nextWish: { ms: "Ucapan seterusnya", en: "Next wish" },
   contact: { ms: "Hubungi Kami", en: "Contact" },
   share: { ms: "Kongsi Jemputan", en: "Share Invitation" },
   copyLink: { ms: "Salin Pautan", en: "Copy Link" },
