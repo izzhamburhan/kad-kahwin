@@ -12,7 +12,7 @@ export const defaultWedding: Wedding = {
     hashtag: "#IzzatAishahSelamanya",
   },
   side: "lelaki",
-  hosts: "Norhaniza binti Md Idris, Balu kepada Allahyarham Burhanuddin Bin Razak",
+  hosts: "NORHANIZA BT MD IDRIS, Balu kepada Allahyarham Burhanuddin Bin Razak",
   title: { ms: "Walimatul Urus", en: "Wedding Reception" },
   message: {
     ms: "Assalamualaikum dan salam sejahtera\nDengan penuh kesyukuran, kami mempersilakan\nDato/Datin/Tuan/Puan/Encik/Cik dan sekeluarga\nuntuk hadir ke majlis perkahwinan anakanda kami",
@@ -31,7 +31,7 @@ export const defaultWedding: Wedding = {
     mapLink: "https://share.google/thD1a11Tr3ndajoaO",
   },
   events: [
-    { id: "e1", time: "11:00", title: { ms: "Sambutan Kehadiran Para Tetamu dan Santapan", en: "Guests arrive & lunch is served" } },
+    { id: "e1", time: "11:00", title: { ms: "Kehadiran Para Tetamu dan Santapan", en: "Guests arrive & lunch is served" } },
     { id: "e2", time: "12:30", title: { ms: "Ketibaan Pasangan Raja Sehari", en: "Arrival of the bride & groom" } },
     { id: "e3", time: "13:00", title: { ms: "Bacaan Doa Kesyukuran dan Sesi Fotografi", en: "Doa & photo session" } },
     { id: "e4", time: "16:00", title: { ms: "Majlis Melabuhkan Tirai", en: "End of reception" } },
@@ -51,7 +51,11 @@ export const defaultWedding: Wedding = {
     ms: "Semua hidangan adalah halal. Maklumkan keperluan pemakanan khas dalam borang RSVP.",
     en: "All food served is halal. Let us know any dietary needs in the RSVP form.",
   },
-  contacts: [{ name: "Izzham", role: { ms: "Adik pengantin", en: "Groom's brother" }, phone: "601123505422" }],
+  contacts: [
+    { name: "Izzham", role: { ms: "Adik pengantin", en: "Groom's brother" }, phone: "601123505422" },
+    { name: "Izzaty", role: { ms: "Kakak pengantin", en: "Groom's sister" }, phone: "60123937496" },
+    { name: "Izzah", role: { ms: "Keluarga pengantin", en: "Groom's family" }, phone: "60173304214" },
+  ],
   rsvp: { deadline: "2027-03-28", maxPax: 6, whatsapp: "601123505422" },
   gift: {
     bank: "",
