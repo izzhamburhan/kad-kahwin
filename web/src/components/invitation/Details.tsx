@@ -31,7 +31,7 @@ export function Invitation({ w, lang }: P) {
     <Section id="jemputan" eyebrow={s("invitation", lang)}>
       <Reveal className="text-center">
         <p className="mx-auto max-w-[22rem] font-serif text-lg leading-relaxed text-ink-soft">{opening}</p>
-        <p className="mt-6 font-serif text-2xl text-ink">{host.replace(/,$/, "")}</p>
+        <p className="mt-6 font-serif text-2xl font-semibold text-ink">{host.replace(/,$/, "")}</p>
         {hostNote && <p className="mx-auto mt-1 max-w-[20rem] font-serif text-sm leading-relaxed text-ink-soft">{hostNote}</p>}
         <p className="mx-auto mt-6 max-w-[22rem] whitespace-pre-line font-serif text-lg leading-relaxed text-ink-soft">{invite}</p>
       </Reveal>
